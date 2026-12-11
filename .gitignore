@@ -27,6 +27,7 @@ outputs/models/
 outputs/*.npz
 outputs/*.tif
 outputs/overlay_rgba.png
+outputs/figures/model_comparison.png
 
 # Kept in git on purpose: src/, app/, config.yaml, docs/, DEMO.md, RUNNING.md,
 # outputs/figures/*.png, outputs/*.json, outputs/feature_importance.csv,

@@ -23,9 +23,13 @@ Inventory: 5,905 GSI records → 5,701 unique grid cells; 17,103 pseudo-absences
 
 | Model | Spatial block CV | Leave-district-out | 2023 events (hindcast) | F1 |
 |---|---|---|---|---|
-| Logistic regression | 0.629 ± 0.024 | 0.487 ± 0.145 | 0.648 | 0.432 |
-| Random forest | 0.927 ± 0.009 | 0.829 ± 0.063 | 0.931 | 0.773 |
-| **XGBoost** | **0.988 ± 0.002** | **0.967 ± 0.020** | **0.994** (CI 0.99–1.00) | **0.925** |
+| Logistic regression | 0.636 ± 0.028 | 0.490 ± 0.139 | 0.642 | 0.437 |
+| Random forest | 0.926 ± 0.010 | 0.827 ± 0.058 | 0.952 | 0.774 |
+| **XGBoost** | **0.969 ± 0.004** | **0.932 ± 0.029** | **0.981** (CI 0.96–1.00) | **0.871** |
+
+These are the numbers this repository reproduces. The submitted report was built
+against an earlier OpenStreetMap road/river snapshot and quoted 0.988 / 0.967 / 0.994;
+the inventory and sample counts are unchanged (5,701 positives, 17,103 pseudo-absences).
 
 Three findings matter more than the headline score:
 
@@ -34,24 +38,24 @@ proxies from the covariate set moves AUC far more than changing the classifier d
 
 | Configuration | Features | Spatial-CV AUC |
 |---|---|---|
-| Full model | 13 | 0.988 |
-| No road distance | 12 | 0.985 |
-| No road, no river | 11 | 0.981 |
-| Terrain + rainfall only | 10 | **0.849** |
+| Full model | 13 | 0.969 |
+| No road distance | 12 | 0.944 |
+| No road, no river | 11 | 0.924 |
+| Terrain + rainfall only | 10 | **0.840** |
 
 The GSI inventory concentrates on road corridors — 58% of records sit within 250 m of a
 major road — so a model that includes road distance is partly learning where the mapping
-was done. **0.85 is the number to quote as physical skill; 0.99 is the number that
+was done. **0.84 is the number to quote as physical skill; 0.97 is the number that
 measures separation from sampled background.**
 
-**2. Negative sampling barely moves the result here** (0.985 → 0.991 across four
+**2. Negative sampling barely moves the result here** (0.982 → 0.969 across four
 defensible designs), which is unusual and worth stating: in this dataset the inflation
 comes from accessibility covariates, not from easy negatives.
 
 **3. Two models with similar accuracy produce different maps.** Random forest and
-XGBoost differ in class on 53% of sampled cells, with high zones overlapping only
-(Jaccard) 0.65. Logistic regression disagrees with XGBoost on 71% of cells and does not
-transfer across districts at all (holdout AUC 0.487 — worse than chance). Accuracy
+XGBoost differ in class on 51% of sampled cells, with high zones overlapping only
+(Jaccard) 0.67. Logistic regression disagrees with XGBoost on 69% of cells and does not
+transfer across districts at all (holdout AUC 0.490 — worse than chance). Accuracy
 reported alone hides this.
 
 ## Outputs
