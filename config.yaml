@@ -1,0 +1,56 @@
+# Landslide Susceptibility Mapping — project configuration
+# Initial study area: Himachal Pradesh, India
+
+study_area:
+  name: "Himachal Pradesh, India"
+  # west, south, east, north  (WGS84)
+  bbox: [75.55, 30.35, 79.05, 33.25]
+
+grid:
+  # v2: analysis grid is the native resolution of the DEM tiles.
+  # zoom 11 ~ 76 m/pixel at this latitude (v1 used a 0.03 deg ~ 3.3 km lattice).
+  zoom: 11
+  downsample: 1          # 1 = native tile resolution
+
+terrain:
+  max_slope_deg: 45.0        # clip implausible slope from DEM artifacts
+
+climate:
+  # Monsoon (Jun-Sep) climatology built from ERA5 reanalysis via Open-Meteo archive.
+  months: [6, 7, 8, 9]
+  years: [2018, 2019, 2020, 2021, 2022, 2023]
+  # Coarse sampling grid for rainfall, then IDW-interpolated to the terrain grid.
+  sample_step_deg: 0.15
+  points_per_request: 50
+  request_pause_s: 0.6
+  heavy_rain_threshold_mm: 50.0
+
+hydro:
+  overpass_url: "https://overpass-api.de/api/interpreter"
+  user_agent: "landslide-susceptibility-research/0.1 (academic prototype)"
+  waterway_values: ["river", "stream", "canal"]
+
+labels:
+  # v2: Geological Survey of India inventory for Himachal Pradesh
+  # (Chand et al., Mendeley Data 10.17632/mxpg845z62, CC BY 4.0) - 6,539 records.
+  source: "gsi"
+  gsi_inventory: "data/external/hp_landslide_inventory_clean.csv"
+  absences_ratio: 3.0
+  min_absence_distance_km: 1.0
+  # "elevation_matched" (honest, target-group background) or "random" (easy negatives)
+  background: "eligible"
+
+model:
+  test_block_frac: 0.2
+  cv_folds: 5
+  random_state: 42
+  n_estimators: 400
+  max_depth: 6
+  learning_rate: 0.05
+  # Focal smoothing (in grid cells) applied to the mapped surface before
+  # classification ~ 0.8 km. Set 0 to keep the raw per-cell predictions.
+  smooth_sigma: 3.0
+
+outputs:
+  models_dir: "outputs/models"
+  figures_dir: "outputs/figures"

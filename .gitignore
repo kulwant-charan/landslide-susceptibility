@@ -1,0 +1,34 @@
+# --- Python / environment -------------------------------------------------
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.streamlit/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# --- downloaded raw data (rebuilt by src.fetch_*; see RUNNING.md) ---------
+data/raw/tiles/
+data/raw/*.npy
+data/raw/*.npz
+data/raw/osm_*.json
+data/raw/hp_nom.json
+data/raw/glc_raw.csv
+
+# --- generated rasters and per-design tables ------------------------------
+data/processed/layers/
+data/processed/*.npy
+data/processed/training_set_uniform.csv
+data/processed/training_set_elevation.csv
+data/processed/training_set_accessibility.csv
+
+# --- trained models and map products (src.train / src.predict) ------------
+outputs/models/
+outputs/*.npz
+outputs/*.tif
+outputs/overlay_rgba.png
+
+# Kept in git on purpose: src/, app/, config.yaml, docs/, DEMO.md, RUNNING.md,
+# outputs/figures/*.png, outputs/*.json, outputs/feature_importance.csv,
+# data/external/*.csv, data/raw/inventory.csv, data/raw/rainfall_samples.csv,
+# data/raw/state_boundary.geojson, data/processed/training_set.csv.

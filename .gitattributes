@@ -1,0 +1,6 @@
+# Normalise line endings; keep binary assets binary.
+* text=auto
+*.bat text eol=crlf
+*.sh text eol=lf
+*.png binary
+*.pdf binary

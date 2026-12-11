@@ -1,0 +1,41 @@
+{
+  "breaks": [
+    0.020071699470281604,
+    0.05236973240971565,
+    0.10521193444728844,
+    0.21584996581077592
+  ],
+  "bounds": [
+    75.55023193359375,
+    30.350117842313832,
+    79.05006408691406,
+    33.25019252298037
+  ],
+  "res_m": 65.0,
+  "n_cells_inside": 13253775,
+  "mean_probability_inside": 0.1354493647813797,
+  "class_share": {
+    "Very low": 20.0,
+    "Low": 19.999984909959615,
+    "Moderate": 20.000015090040385,
+    "High": 20.0,
+    "Very high": 20.0
+  },
+  "model": "xgboost",
+  "features": [
+    "elevation_m",
+    "slope_deg",
+    "northness",
+    "eastness",
+    "curvature",
+    "relief_2km_m",
+    "tpi_6km_m",
+    "dist_river_km",
+    "dist_road_km",
+    "rain_annual_mm",
+    "rain_monsoon_mm",
+    "rain_rx1day_mm",
+    "rain_heavy_days"
+  ],
+  "threshold": 0.3
+}

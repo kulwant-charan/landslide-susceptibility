@@ -1,0 +1,47 @@
+{
+  "west": 75.55023193359375,
+  "north": 33.25019252298037,
+  "east": 79.05006408691406,
+  "south": 30.350117842313832,
+  "shape": [
+    4970,
+    5097
+  ],
+  "res_deg_lon": 0.0006866455078125,
+  "res_deg_lat": 0.000583516032327272,
+  "zoom": 11,
+  "downsample": 1,
+  "res_m_lat": 64.95700471867193,
+  "res_m_lon": 64.96356897351679,
+  "features": [
+    "elevation_m",
+    "slope_deg",
+    "northness",
+    "eastness",
+    "curvature",
+    "relief_2km_m",
+    "tpi_6km_m",
+    "dist_river_km",
+    "dist_road_km",
+    "rain_annual_mm",
+    "rain_monsoon_mm",
+    "rain_rx1day_mm",
+    "rain_heavy_days"
+  ],
+  "labels": {
+    "elevation_m": "Elevation (m)",
+    "slope_deg": "Slope (\u00b0)",
+    "northness": "Aspect \u2013 northness",
+    "eastness": "Aspect \u2013 eastness",
+    "curvature": "Profile curvature",
+    "relief_2km_m": "Relative relief, 2 km (m)",
+    "tpi_6km_m": "Topographic position, 6 km (m)",
+    "dist_river_km": "Distance to river (km)",
+    "dist_road_km": "Distance to major road (km)",
+    "rain_annual_mm": "Annual rainfall (mm)",
+    "rain_monsoon_mm": "Monsoon rainfall, JJAS (mm)",
+    "rain_rx1day_mm": "Max 1-day rainfall (mm)",
+    "rain_heavy_days": "Heavy-rain days \u226550 mm"
+  },
+  "layer_dir": "data\\processed\\layers"
+}

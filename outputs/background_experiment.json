@@ -1,0 +1,38 @@
+{
+  "uniform": {
+    "roc_auc": 0.9817875078777005,
+    "roc_auc_std": 0.0040726183258750735,
+    "pr_auc": 0.9600290330089273,
+    "f1": 0.8858597893810897,
+    "n_background": 17102,
+    "background_median_slope": 26.026382446289062,
+    "background_median_elev": 3537.0
+  },
+  "elevation": {
+    "roc_auc": 0.9701617412578273,
+    "roc_auc_std": 0.008853637767113079,
+    "pr_auc": 0.9469167562317107,
+    "f1": 0.8802393088287344,
+    "n_background": 17103,
+    "background_median_slope": 21.615371704101562,
+    "background_median_elev": 1392.0
+  },
+  "accessibility": {
+    "roc_auc": 0.9761092848726329,
+    "roc_auc_std": 0.005464815216823158,
+    "pr_auc": 0.9536077123232503,
+    "f1": 0.8799054693183391,
+    "n_background": 17103,
+    "background_median_slope": 17.99501609802246,
+    "background_median_elev": 1156.0
+  },
+  "eligible": {
+    "roc_auc": 0.9692910171363522,
+    "roc_auc_std": 0.004375403822206511,
+    "pr_auc": 0.9429453947762602,
+    "f1": 0.8709026312123894,
+    "n_background": 17103,
+    "background_median_slope": 19.896515,
+    "background_median_elev": 1170.0
+  }
+}

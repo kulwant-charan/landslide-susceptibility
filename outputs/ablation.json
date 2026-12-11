@@ -1,0 +1,39 @@
+{
+  "full model": {
+    "dropped": [],
+    "features": 13,
+    "roc_auc": 0.9692910171363522,
+    "roc_auc_std": 0.004375403822206511,
+    "f1": 0.8709026312123894
+  },
+  "no road distance": {
+    "dropped": [
+      "dist_road_km"
+    ],
+    "features": 12,
+    "roc_auc": 0.9443254150881206,
+    "roc_auc_std": 0.008545652968558344,
+    "f1": 0.8030100110080622
+  },
+  "no road, no river": {
+    "dropped": [
+      "dist_road_km",
+      "dist_river_km"
+    ],
+    "features": 11,
+    "roc_auc": 0.9243076065526947,
+    "roc_auc_std": 0.006997989913249484,
+    "f1": 0.7604026422755717
+  },
+  "terrain + rainfall only": {
+    "dropped": [
+      "dist_road_km",
+      "dist_river_km",
+      "curvature"
+    ],
+    "features": 10,
+    "roc_auc": 0.8400722641253248,
+    "roc_auc_std": 0.020327682151046793,
+    "f1": 0.6090920441590049
+  }
+}

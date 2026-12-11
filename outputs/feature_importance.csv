@@ -1,0 +1,14 @@
+feature,label,mean_abs_shap
+dist_road_km,Distance to major road (km),1.3708135
+eastness,Aspect – eastness,0.55804056
+northness,Aspect – northness,0.5287755
+dist_river_km,Distance to river (km),0.52343833
+relief_2km_m,"Relative relief, 2 km (m)",0.49821606
+curvature,Profile curvature,0.41988423
+rain_rx1day_mm,Max 1-day rainfall (mm),0.27855197
+rain_heavy_days,Heavy-rain days ≥50 mm,0.20059387
+rain_annual_mm,Annual rainfall (mm),0.17903505
+rain_monsoon_mm,"Monsoon rainfall, JJAS (mm)",0.17377263
+elevation_m,Elevation (m),0.16351092
+slope_deg,Slope (°),0.15905137
+tpi_6km_m,"Topographic position, 6 km (m)",0.11741824

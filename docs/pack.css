@@ -1,0 +1,62 @@
+/* Shared print style for the viva packs — matches the synopsis typography. */
+@page {
+  size: A4;
+  margin: 20mm 18mm 16mm 18mm;
+  @top-right {
+    content: string(doctitle);
+    font-family: "Carlito", sans-serif; font-size: 7.4pt; color: #5a5a5a;
+    letter-spacing: .4px; padding-bottom: 4mm;
+  }
+  @bottom-right {
+    content: counter(page) " / " counter(pages);
+    font-family: "Carlito", sans-serif; font-size: 7.4pt; color: #6a6a6a;
+    padding-top: 3mm;
+  }
+  @bottom-left {
+    content: "Landslide susceptibility — Himachal Pradesh";
+    font-family: "Carlito", sans-serif; font-size: 7.4pt; color: #6a6a6a;
+    padding-top: 3mm;
+  }
+}
+
+html { string-set: doctitle attr(data-title); }
+body { font-family: "Carlito", "Calibri", sans-serif; font-size: 9.8pt; line-height: 1.4;
+       color: #14202b; }
+
+h1 { font-size: 20pt; font-weight: 700; margin: 0 0 1mm 0; line-height: 1.2; color: #0d2233; }
+h1 + p em, .subtitle { font-size: 10pt; color: #4a5b6a; }
+h2 { font-size: 13pt; font-weight: 700; margin: 7mm 0 2mm 0; color: #0d2233;
+     border-bottom: 1.2pt solid #12314f; padding-bottom: 1.2mm; page-break-after: avoid; }
+h3 { font-size: 10.8pt; font-weight: 700; margin: 5mm 0 1.5mm 0; color: #1b3a57;
+     page-break-after: avoid; }
+p { margin: 0 0 2.6mm 0; }
+blockquote { margin: 2mm 0 3mm 0; padding: 2.4mm 3.4mm; background: #f2f6fa;
+             border-left: 2.4pt solid #12314f; font-style: italic; color: #17293a; }
+blockquote p { margin: 0; }
+ul, ol { margin: 0 0 3mm 0; padding-left: 6mm; }
+li { margin-bottom: 1.4mm; }
+strong { color: #0d2233; }
+code { font-family: "DejaVu Sans Mono", monospace; font-size: 8.4pt;
+       background: #eef2f6; padding: 0 1mm; border-radius: 1mm; }
+
+table { width: 100%; border-collapse: collapse; margin: 2.5mm 0 4.5mm 0; font-size: 8.6pt;
+        line-height: 1.32; }
+thead { display: table-header-group; }
+tr { page-break-inside: avoid; }
+th { background: #12314f !important; color: #ffffff !important; text-align: left;
+     padding: 2.8pt 4pt; font-weight: 700; font-size: 8.6pt; border: .4pt solid #12314f;
+     print-color-adjust: exact; }
+td { padding: 2.8pt 4pt; border: .4pt solid #b9c4cf; vertical-align: top; text-align: left; }
+tbody tr:nth-child(even) td { background: #f4f7fa; }
+
+hr { border: none; border-top: .6pt solid #c8d2dc; margin: 6mm 0; }
+
+.cover { margin-top: 28mm; }
+.cover .kicker { font-size: 8.4pt; letter-spacing: 1.4px; color: #6a7a89;
+                 text-transform: uppercase; margin-bottom: 4mm; }
+.cover .meta { margin-top: 12mm; font-size: 9pt; color: #445566; }
+.cover .meta div { margin-bottom: 1.6mm; }
+.pagebreak { page-break-before: always; }
+
+h2.part { font-size: 15pt; letter-spacing: .4px; color: #ffffff; background: #12314f;
+          padding: 3mm 4mm; border: none; margin: 0 0 5mm 0; }
