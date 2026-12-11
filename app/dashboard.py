@@ -466,7 +466,7 @@ with tab_data:
     st.markdown(
         "- **Survey geography.** The GSI inventory follows roads and settled valleys, so "
         "the model partly learns where landslides were mapped. The ablation quantifies this: "
-        "removing road, river and curvature drops AUC from 0.99 to 0.85.\n"
+        "removing road, river and curvature drops AUC from 0.969 to 0.840.\n"
         "- **Pseudo-absences, not verified stable ground.** Probabilities reflect the "
         "sampled prevalence, not an annual frequency.\n"
         "- **Static.** No rainfall-trigger or event timing; a susceptibility map says "
