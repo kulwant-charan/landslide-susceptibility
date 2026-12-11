@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import json
 import os
+import time
 from contextlib import nullcontext
 from pathlib import Path
 
@@ -70,12 +71,26 @@ def ensure_runtime_data(show_progress: bool = True) -> None:
                 "1.4 GB, first run only)…"
             )
             with (st.spinner(message) if show_progress else nullcontext()):
-                snapshot_download(
-                    repo_id=repo,
-                    repo_type="dataset",
-                    local_dir=str(ROOT),
-                    allow_patterns=missing,
-                )
+                # A flaky link can end a pass early; each retry resumes the
+                # unfinished files because snapshot_download verifies what is there.
+                last_error: Exception | None = None
+                for attempt in range(1, 4):
+                    try:
+                        snapshot_download(
+                            repo_id=repo,
+                            repo_type="dataset",
+                            local_dir=str(ROOT),
+                            allow_patterns=missing,
+                            max_workers=4,
+                        )
+                        last_error = None
+                        break
+                    except Exception as exc:  # noqa: BLE001 - retried below
+                        last_error = exc
+                        if attempt < 3:
+                            time.sleep(3 * attempt)
+                if last_error is not None:
+                    raise last_error
     except Exception as exc:  # noqa: BLE001 - surface the real reason in the UI
         st.error(
             f"Could not download the model artefacts from `{repo}`.\n\n"
