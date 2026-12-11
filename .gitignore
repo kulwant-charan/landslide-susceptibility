@@ -15,6 +15,10 @@ data/raw/osm_*.json
 data/raw/hp_nom.json
 data/raw/glc_raw.csv
 
+# --- runtime download cache (Streamlit Cloud fetches the artefacts) ---------
+.lsm_data.lock
+.cache/
+
 # --- generated rasters and per-design tables ------------------------------
 data/processed/layers/
 data/processed/*.npy

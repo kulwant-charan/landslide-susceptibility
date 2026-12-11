@@ -87,6 +87,12 @@ the DEM, OSM caches, the 13-layer covariate stack, trained models and map produc
 10 minutes and downloads roughly 150 MB of open geodata. The demo runbook is in
 `DEMO.md`, and Windows users can start the dashboard with `start_demo.bat`.
 
+**Hosted dashboard.** `DEPLOY.md` describes the free Streamlit Community Cloud
+deployment. There the app downloads the generated artefacts from a public Hugging
+Face dataset on first run (`src/runtime_data.py`), so the hosted copy does not need
+the 1.35 GB in git. Local runs never download anything: the files are already on
+disk and no `data_repo` is configured.
+
 ## Data sources
 
 | Layer | Source | Licence |

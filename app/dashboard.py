@@ -20,6 +20,7 @@ sys.path.insert(0, str(ROOT))
 
 from src.common import load_config, resolve  # noqa: E402
 from src.features import FEATURE_LABELS, FeatureStack  # noqa: E402
+from src.runtime_data import ensure_runtime_data  # noqa: E402
 
 CLASS_NAMES = ["Very low", "Low", "Moderate", "High", "Very high"]
 CLASS_COLORS = ["#1a9850", "#91cf60", "#fee08b", "#fc8d59", "#d73027"]
@@ -206,6 +207,9 @@ def get_inventory():
 
 st.set_page_config(page_title="Landslide susceptibility — Himachal Pradesh",
                    page_icon="⛰️", layout="wide")
+
+# On a hosted copy the generated artefacts are not in git; fetch them first.
+ensure_runtime_data()
 
 cfg = get_cfg()
 stack = get_stack()
